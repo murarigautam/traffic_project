@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Traffic Prediction Dashboard</title>
+
+    <style>
+        body{
+
+    margin-left:220px;
+    background:#0f172a;
+}
+
+        .sidebar{
+
+    position:fixed;
+    left:0;
+    top:0;
+    width:220px;
+    height:100%;
+    background:#111827;
+    padding:30px;
+    box-shadow:0 0 20px rgba(0,0,0,0.5);
+}
+
+.sidebar h2{
+
+    color:#38bdf8;
+    margin-bottom:30px;
+}
+
+.sidebar ul{
+
+    list-style:none;
+}
+
+.sidebar ul li{
+
+    padding:15px;
+    margin:10px 0;
+    background:#1e293b;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.sidebar ul li:hover{
+
+    background:#0ea5e9;
+}
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial;
+        }
+
+        body{
+            background:#0f172a;
+            color:white;
+            padding:30px;
+        }
+
+        .title{
+            text-align:center;
+            margin-bottom:30px;
+        }
+
+        .title h1{
+            color:#38bdf8;
+            font-size:40px;
+        }
+
+        .dashboard{
+
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+            gap:20px;
+        }
+
+        .card{
+
+            background:#1e293b;
+            padding:25px;
+            border-radius:15px;
+            box-shadow:0px 0px 15px rgba(0,0,0,0.5);
+        }
+
+        .card h2{
+            margin-bottom:20px;
+            color:#38bdf8;
+        }
+
+        input,select{
+
+            width:100%;
+            padding:12px;
+            margin:10px 0;
+            border:none;
+            border-radius:8px;
+            background:#334155;
+            color:white;
+        }
+
+        button{
+
+            width:100%;
+            padding:12px;
+            border:none;
+            border-radius:8px;
+            background:#0ea5e9;
+            color:white;
+            font-size:16px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        button:hover{
+            background:#0284c7;
+        }
+
+        .prediction{
+
+            margin-top:20px;
+            text-align:center;
+            font-size:24px;
+            color:#22c55e;
+        }
+
+        .stats{
+
+            display:flex;
+            justify-content:space-between;
+            margin-top:20px;
+        }
+
+        .stat-box{
+
+            background:#334155;
+            padding:15px;
+            border-radius:10px;
+            width:30%;
+            text-align:center;
+        }
+
+        .stat-box h3{
+            color:#38bdf8;
+            margin-bottom:10px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+    <div class="sidebar">
+
+    <h2>AI Traffic</h2>
+
+    <ul>
+
+        <li>Dashboard</li>
+        <li>Analytics</li>
+        <li>Predictions</li>
+        <li>System Logs</li>
+
+    </ul>
+
+</div>
+
+<div class="title">
+
+    <h1>Traffic Flow Prediction Dashboard</h1>
+
+</div>
+
+<div class="dashboard">
+
+    <div class="card">
+
+        <h2>Traffic Prediction</h2>
+
+        <form action="/predict" method="POST">
+
+            <input
+                type="number"
+                name="hour"
+                placeholder="Enter Hour (0-23)"
+                required>
+
+            <input
+                type="number"
+                name="vehicle_count"
+                placeholder="Vehicle Count"
+                required>
+
+            <select name="weather">
+
+                <option value="0">
+                    Clear Weather
+                </option>
+
+                <option value="1">
+                    Rainy Weather
+                </option>
+
+            </select>
+
+            <button type="submit">
+
+                Predict Traffic
+
+            </button>
+
+        </form>
+
+        {% if prediction %}
+
+        <div class="prediction">
+
+            {{ prediction }}
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <div class="card">
+
+        <h2>Traffic Analytics</h2>
+
+        <div class="stats">
+
+            <div class="stat-box">
+
+                <h3>Peak Hour</h3>
+
+                <p>6 PM</p>
+
+            </div>
+
+            <div class="stat-box">
+
+                <h3>Congestion</h3>
+
+                <p>Moderate</p>
+
+            </div>
+
+            <div class="stat-box">
+
+                <h3>Weather</h3>
+
+                <p>Clear</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
